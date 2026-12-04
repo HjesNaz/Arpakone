@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-04T19:19:02.495Z",
+ "updated": "2026-12-04T22:00:19.964Z",
  "log": [
-  "Arvontamaailma: 13",
+  "Arvontamaailma: VIRHE Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
   "Kilpailu.fi: 10"
  ],
  "items": [
@@ -121,7 +121,7 @@
    "id": "8cbd04371e1a",
    "title": "Voita 1000€ sähköön",
    "org": "",
-   "prize": "1000 € sähkölaskuihin tai kodin menoihin",
+   "prize": "1000 € sähkölaskuihin tai muihin kodin menoihin",
    "url": "https://uusi.kilpailu.fi/voita/1000e/Sahko-1000/yfjs?utm_source=kilpailufi&utm_campaign=sahko-et",
    "deadline": "2027-02-28",
    "method": "lomake",
@@ -289,7 +289,7 @@
    "id": "95290792716d",
    "title": "Voita 95€ kinkkurahaa",
    "org": "",
-   "prize": "95 € kinkkuun",
+   "prize": "95 € kinkkuun / vapaasti käytettäväksi",
    "url": "https://uusi.kilpailu.fi/voita/1000e/Joulukinkku-2026/yfjs?utm_source=kilpailufi&utm_campaign=Kinkku-et",
    "deadline": "",
    "method": "lomake",
@@ -303,7 +303,7 @@
    "id": "002b13123e09",
    "title": "Voitan hotellimatka Tallinnaan",
    "org": "",
-   "prize": "Hotellimatka Tallinnaan kahdelle",
+   "prize": "Hotellimatka Tallinnaan kahdelle (sis. majoitus ja laivamatkat)",
    "url": "https://uusi.kilpailu.fi/voita/1000e/Tallinna-Matkapojat-2027-06/yfjs?utm_source=kilpailufi&utm_campaign=tln-et",
    "deadline": "",
    "method": "lomake",
