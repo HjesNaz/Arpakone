@@ -1,0 +1,5 @@
+[
+ {"name": "Arvontamaailma", "type": "page", "url": "https://www.arvontamaailma.com/arvonta/"},
+ {"name": "Kilpailu.fi", "type": "page", "url": "https://kilpailu.fi/"},
+ {"name": "Kilpailumaailma", "type": "page", "url": "https://kilpailumaailma.com/", "enabled": false}
+]

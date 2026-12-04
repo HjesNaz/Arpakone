@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arpakone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nopea, iloinen työkalu – kuin lippukassan arpanippu
+   IDEA: jokainen kilpailu on repäistävä arpalippu: kanta + rei'itys + runko
+   PICTURE: arpalippupino itse, päiviä jäljellä isona kannassa
+   COLOUR and TYPE: valkoinen pohja, arpapunainen pääväri, keltainen korostus; Rubik + Rubik Mono One numerot
+   LAYOUT: punainen yläpalkki välilehdillä, lippulista heti alla, suodattimet yhdellä rivillä */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#1a1412,#f6efe9);--mut:light-dark(#6d6460,#a99f99);--tk:light-dark(#e23d28,#ff5a43);--tkd:light-dark(#b82a18,#e23d28);--yl:#ffcf33;--card:light-dark(#fff3ec,#2a1f1b);--line:light-dark(#efdcd2,#3d2f29);--ok:light-dark(#1f7a4a,#5fd39a);--f:light-dark(#fff,#211915)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--f);font-weight:700;cursor:pointer}
+.btn.p{background:var(--tk);border-color:var(--tk);color:#fff}.btn.s{min-height:36px;padding:0 10px;font-size:14px;border-width:1.5px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--f);width:100%}
+label{font-size:14px;font-weight:500;color:var(--mut);display:grid;gap:4px}
+.hint{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--tk);color:#fff}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;padding-bottom:0}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:14px}
+.brand h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;letter-spacing:-.01em}
+.brand svg{width:46px;height:46px;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px 12px 0 0;min-height:44px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="band hd wrap">
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="4" fill="#ffcf33"/><circle cx="16" cy="12" r="3" fill="#e23d28"/><circle cx="16" cy="36" r="3" fill="#e23d28"/><path d="M16 16v16" stroke="#e23d28" stroke-width="2" stroke-dasharray="2 3"/><text x="30" y="29" font-size="11" font-family="Rubik Mono One,monospace" text-anchor="middle" fill="#1a1412">7</text></svg><h1>Arpakone</h1></div>
+ <nav id="nav"><a href="#kilpailut">Kilpailut</a><a href="#lisaa">Lisää</a><a href="#profiili">Profiili</a><a href="#seuranta">Seuranta</a></nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.bar input[type=search]{flex:1 1 220px;width:auto}.bar select{width:auto}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--f);font-weight:500;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}.tg input{width:20px;min-height:20px}
+.list{display:grid;gap:14px}
+.tk{display:grid;grid-template-columns:118px minmax(0,1fr);background:var(--card);border-radius:14px;position:relative;box-shadow:0 1px 0 var(--line),0 8px 20px -14px rgb(120 40 20/.45)}
+.tk.done{opacity:.72}.tk.skip{opacity:.45}
+.stub{background:var(--tk);color:#fff;border-radius:14px 0 0 14px;padding:14px 10px;text-align:center;display:grid;align-content:center;gap:2px;position:relative}
+.stub b{font:400 clamp(26px,3vw,34px)/1 "Rubik Mono One",monospace}.stub span{font-size:13px}
+.stub.late{background:var(--mut)}.stub.soon{background:var(--tkd)}
+.tk::before,.tk::after{content:"";position:absolute;left:109px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.tk::before{top:-9px}.tk::after{bottom:-9px}
+.stub::after{content:"";position:absolute;right:-1px;top:12px;bottom:12px;border-right:3px dotted var(--bg)}
+.body{padding:14px 16px;display:grid;gap:6px}
+.body h3{font-size:19px;font-weight:700}.prize{font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{padding:2px 9px;border-radius:999px;background:var(--f);border:1px solid var(--line);white-space:nowrap}
+.tag.warn{background:var(--yl);border-color:var(--yl);color:#1a1412}.tag.ok{color:var(--ok);border-color:currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:14px;color:var(--mut)}
+.smpl{font-size:13px;color:var(--mut);margin:-6px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.smpl button{background:none;border:0;color:var(--tk);font-weight:700;cursor:pointer;padding:6px 0;font-size:13px}
+@media(max-width:560px){.tk{grid-template-columns:84px minmax(0,1fr)}.tk::before,.tk::after{left:75px}.stub b{font-size:22px}}
+</style>
+<main>
+<section class="view band wrap" id="v-kilpailut">
+ <div class="bar">
+  <input type="search" id="q" placeholder="Hae palkintoa, järjestäjää…" aria-label="Hae">
+  <select id="sort" aria-label="Järjestys"><option value="dl">Päättyy ensin</option><option value="new">Uusimmat ensin</option><option value="az">A–Ö</option></select>
+ </div>
+ <div class="bar" id="chips" style="margin-top:-8px">
+  <button class="chip" data-s="uusi" aria-pressed="true">Uudet</button><button class="chip" data-s="osallistuttu" aria-pressed="false">Osallistutut</button><button class="chip" data-s="ohitettu" aria-pressed="false">Ohitetut</button><button class="chip" data-s="kaikki" aria-pressed="false">Kaikki</button>
+  <label class="tg"><input type="checkbox" id="hideOld" checked> Piilota päättyneet</label>
+  <label class="tg"><input type="checkbox" id="hideBuy" checked> Piilota ostoa vaativat</label>
+ </div>
+ <div class="smpl" id="feed" hidden><span id="feedTxt"></span> <button id="feedGo">Päivitä</button></div>
+ <div class="smpl" id="smpl" hidden>Listalla on esimerkkidataa, jotta näet miltä sovellus näyttää. <button id="dropSmpl">Poista esimerkit</button></div>
+ <div class="list" id="list"></div>
+</section>
+
+<style>
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.panel{background:var(--card);border-radius:14px;padding:18px;display:grid;gap:12px}
+.panel h3{font-size:19px}.src{display:grid;gap:6px;margin:0;padding:0;list-style:none}.src a{color:var(--tk);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px}.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+textarea{min-height:140px;resize:vertical}
+.msg{font-size:14px;font-weight:500;min-height:1.4em}
+</style>
+<section class="view band wrap" id="v-lisaa">
+ <h2>Lisää kilpailuja</h2>
+ <p class="hint">Kerääjä hakee kilpailut automaattisesti muutaman tunnin välein (lähteet ovat projektin sources.json-tiedostossa). Täällä voit lisätä kilpailuja käsin tai liittää RSS-syötteen.</p>
+ <div class="g2">
+  <div class="panel">
+   <h3>Tuo monta kerralla</h3>
+   <textarea id="bulk" placeholder="Liitä RSS-syöte (XML) tai kilpailulistan sivun teksti tähän"></textarea>
+   <div class="row"><button class="btn p" id="bulkGo">Pura kilpailut</button></div>
+   <div class="msg" id="bulkMsg" role="status"></div>
+   <h3>Keruulähteitä</h3>
+   <ul class="src"><li><a href="https://www.arvontamaailma.com/arvonta/" target="_blank" rel="noopener">Arvontamaailma</a> <span class="hint">suomalaisia arvontoja koottuna</span></li><li><a href="https://kilpailumaailma.com" target="_blank" rel="noopener">Kilpailumaailma</a></li><li><a href="https://kilpailu.fi" target="_blank" rel="noopener">Kilpailu.fi</a></li></ul>
+   <p class="hint">Lähteet on poimittu keskustelupalstoilta; tarkista sivustot itse ennen käyttöä.</p>
+  </div>
+  <form class="panel" id="one">
+   <h3 id="oneH">Lisää yksi käsin</h3>
+   <label>Kilpailusivun teksti (valinnainen)<textarea id="oneTxt" style="min-height:90px" placeholder="Liitä sivun teksti ja paina Täytä tekoälyllä"></textarea></label>
+   <div class="row"><button type="button" class="btn s" id="aiFill">Täytä tekoälyllä</button><span class="msg" id="oneMsg" role="status"></span></div>
+   <label>Otsikko<input id="f-title" required></label>
+   <div class="f2"><label>Järjestäjä<input id="f-org"></label><label>Palkinto<input id="f-prize"></label></div>
+   <label>Osoite (https://…)<input id="f-url" type="url"></label>
+   <div class="f2"><label>Päättyy<input id="f-dl" type="date"></label><label>Voittajat julkaistaan<input id="f-win" type="date"></label></div>
+   <div class="f2"><label>Osallistumistapa<select id="f-m"><option value="lomake">Lomake</option><option value="kysymys">Lomake + kysymys</option><option value="some">Some (tykkää/kommentoi)</option><option value="kuitti">Kuitti / ostos</option><option value="muu">Muu</option></select></label><label class="tg" style="align-self:end;min-height:44px"><input type="checkbox" id="f-buy"> Vaatii oston</label></div>
+   <label>Kilpailukysymys<input id="f-qs"></label>
+   <div class="row"><button class="btn p" type="submit" id="oneSave">Tallenna</button><button class="btn" type="reset" id="oneReset">Tyhjennä</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="view band wrap" id="v-profiili">
+ <h2>Yhteystiedot</h2>
+ <p class="hint">Tiedot pysyvät vain tässä selaimessa. Niistä tehdään täyttökirjanmerkki, joka täyttää kilpailulomakkeen kentät – lähetysnapin painat aina itse.</p>
+ <div class="g2">
+  <form class="panel" id="prof">
+   <div class="f2"><label>Etunimi<input id="p-first" autocomplete="given-name"></label><label>Sukunimi<input id="p-last" autocomplete="family-name"></label></div>
+   <label>Sähköposti<input id="p-email" type="email" autocomplete="email"></label>
+   <label>Puhelin<input id="p-phone" type="tel" autocomplete="tel"></label>
+   <label>Katuosoite<input id="p-street" autocomplete="street-address"></label>
+   <div class="f2"><label>Postinumero<input id="p-zip" autocomplete="postal-code"></label><label>Postitoimipaikka<input id="p-city" autocomplete="address-level2"></label></div>
+   <div class="row"><button class="btn p" type="submit">Tallenna</button><span class="msg" id="profMsg" role="status"></span></div>
+  </form>
+  <div class="panel">
+   <h3>Täyttökirjanmerkki</h3>
+   <ol class="hint" style="margin:0;padding-left:20px"><li>Kopioi koodi alta.</li><li>Tee selaimeen uusi kirjanmerkki ja liitä koodi sen osoitteeksi.</li><li>Kilpailusivulla paina kirjanmerkkiä: nimi-, sähköposti-, puhelin- ja osoitekentät täyttyvät.</li><li>Tarkista, vastaa kysymykseen ja lähetä itse.</li></ol>
+   <textarea id="bm" readonly style="min-height:110px;font-size:13px"></textarea>
+   <div class="row"><button class="btn" id="bmCopy">Kopioi koodi</button></div>
+   <p class="hint">Toimii parhaiten tietokoneen selaimessa. Kirjanmerkki ei lähetä mitään eikä ohita CAPTCHA-tarkistuksia.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:16px 0 24px}
+.st{background:var(--card);border-radius:14px;padding:14px 16px}.st b{display:block;font:400 clamp(28px,4vw,40px)/1.1 "Rubik Mono One",monospace;color:var(--tk)}.st span{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:500}td.n{white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section class="view band wrap" id="v-seuranta">
+ <h2>Seuranta</h2>
+ <div class="stats" id="stats"></div>
+ <h3 style="margin-bottom:8px">Osallistutut</h3>
+ <table class="stack"><thead><tr><th>Kilpailu</th><th>Osallistuit</th><th>Voittajat</th><th>Voitin?</th></tr></thead><tbody id="log"></tbody></table>
+ <details style="margin-top:28px"><summary style="cursor:pointer;font-weight:700;min-height:44px">Varmuuskopio ja siirto</summary>
+  <p class="hint">Tiedot ovat tämän selaimen muistissa. Kopioi ne talteen tai siirrä toiselle laitteelle.</p>
+  <textarea id="bk" style="font-size:13px"></textarea>
+  <div class="row"><button class="btn" id="bkCopy">Kopioi</button><button class="btn" id="bkLoad">Lataa liitetty</button><span class="msg" id="bkMsg" role="status"></span></div>
+ </details>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(10 5 3/.55);display:none;place-items:center;padding:16px;z-index:9}.ov.on{display:grid}
+.dlg{background:var(--bg);border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;gap:12px}
+.dlg h3{font-size:22px}.fld{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.fld span{flex:1;overflow-wrap:anywhere}.fld small{width:7em;color:var(--mut);flex:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:none;gap:12px;align-items:center;z-index:10;max-width:calc(100% - 32px)}.toast.on{display:flex}.toast button{background:none;border:0;color:var(--yl);font-weight:700;cursor:pointer;min-height:36px}
+</style>
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
+ <h3 id="dT"></h3><div class="prize" id="dP"></div>
+ <a class="btn p" id="dOpen" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Avaa kilpailu ↗</a>
+ <div id="dF"></div>
+ <div id="dQ"></div>
+ <label>Voittajat julkaistaan<input type="date" id="dWin"></label>
+ <div class="row"><button class="btn p" id="dDone">Merkitse osallistutuksi</button><button class="btn" id="dSkip">Ohita</button><button class="btn" id="dClose">Sulje</button></div>
+ <div class="msg" id="dMsg" role="status"></div>
+</div></div>
+<div class="toast" id="toast" role="status"><span id="tTxt"></span><button id="tUndo">Peru</button></div>
+
+<script>
+{
+const K='arpakone.v1';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const parseD=s=>{if(!s)return null;const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const daysLeft=s=>{const d=parseD(s);if(!d)return null;const t=parseD(today());return Math.round((d-t)/864e5)};
+const fi=s=>{const d=parseD(s);return d?d.getDate()+'.'+(d.getMonth()+1)+'.':'–'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const ML={lomake:'Lomake',kysymys:'Kysymys',some:'Some',kuitti:'Kuitti',muu:'Muu'};
+const sampleData=()=>[
+ {title:'Talven lomapaketti Lappiin',org:'Matkatoimisto Revontuli',prize:'Viikko kahdelle Leville',deadline:plus(9),method:'lomake',winner:plus(16)},
+ {title:'Joulukalenterin luukku 4',org:'Kodinkonekauppa Virta',prize:'Robotti-imuri',deadline:plus(0),method:'kysymys',question:'Montako luukkua kalenterissa on?'},
+ {title:'Kommentoi ja voita lahjakortti',org:'Kahvila Kuura',prize:'50 € lahjakortti',deadline:plus(3),method:'some'},
+ {title:'Lehden lukijakilpailu',org:'Puutarhalehti Verso',prize:'Kasvihuone',deadline:plus(21),method:'kysymys',question:'Mikä on vuoden perennaksi valittu kasvi?'},
+ {title:'Kuittiarvonta',org:'Ruokakauppa Sato',prize:'Vuoden ruokaostokset',deadline:plus(30),method:'kuitti',buy:true},
+ {title:'Syysarvonta',org:'Urheiluliike Polku',prize:'Maastopyörä',deadline:plus(-2),method:'lomake'}
+].map((c,i)=>({id:'s'+i,url:'',status:'uusi',added:Date.now()-i*1e6,sample:true,buy:false,question:'',winner:'',...c}));
+
+let S={comps:sampleData(),prof:{},seenSample:true};
+try{const raw=localStorage.getItem(K);if(raw)S=JSON.parse(raw)}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let filt='uusi',ai=null,undo=null,cur=null;
+
+/* routing */
+const views=['kilpailut','lisaa','profiili','seuranta'];
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'kilpailut';views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));if(v==='seuranta')renderStats();if(v==='profiili')renderProf()};
+addEventListener('hashchange',route);
+
+/* list */
+function render(){
+ const q=$('q').value.trim().toLowerCase(),srt=$('sort').value;
+ let L=S.comps.filter(c=>{
+  if(filt!=='kaikki'&&c.status!==filt)return false;
+  const dl=daysLeft(c.deadline);
+  if($('hideOld').checked&&c.status==='uusi'&&dl!==null&&dl<0)return false;
+  if($('hideBuy').checked&&c.buy)return false;
+  return !q||[c.title,c.org,c.prize].join(' ').toLowerCase().includes(q)});
+ L.sort((a,b)=>srt==='az'?a.title.localeCompare(b.title,'fi'):srt==='new'?b.added-a.added:(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ $('smpl').hidden=!S.comps.some(c=>c.sample);
+ $('list').innerHTML=L.length?L.map(c=>{
+  const dl=daysLeft(c.deadline);
+  const cls=dl===null?'':dl<0?'late':dl<=2?'soon':'';
+  const big=dl===null?'?':dl<0?'–':dl;
+  const sub=dl===null?'ei päivää':dl<0?'päättyi':dl===0?'tänään':dl===1?'päivä':'päivää';
+  return `<article class="tk ${c.status==='osallistuttu'?'done':c.status==='ohitettu'?'skip':''}"><div class="stub ${cls}"><b>${esc(big)}</b><span>${esc(sub)}</span></div><div class="body"><h3>${esc(c.title)}</h3><div class="prize">${esc(c.prize||'')}</div><div class="meta">${c.org?`<span class="tag">${esc(c.org)}</span>`:''}${c.source?`<span class="tag">via ${esc(c.source)}</span>`:''}<span class="tag">${esc(ML[c.method]||'Muu')}</span>${c.deadline?`<span class="tag">Päättyy ${esc(fi(c.deadline))}</span>`:''}${c.buy?'<span class="tag warn">Vaatii oston</span>':''}${c.status==='osallistuttu'?`<span class="tag ok">Osallistuttu ${esc(fi(c.entered))}</span>`:''}</div><div class="acts">${c.status!=='osallistuttu'?`<button class="btn p s" data-a="enter" data-id="${esc(c.id)}">Osallistu</button>`:''}<button class="btn s" data-a="edit" data-id="${esc(c.id)}">Muokkaa</button>${c.status!=='uusi'?`<button class="btn s" data-a="reset" data-id="${esc(c.id)}">Palauta uudeksi</button>`:''}<button class="btn s" data-a="del" data-id="${esc(c.id)}">Poista</button></div></div></article>`}).join(''):`<div class="empty">Ei kilpailuja tällä suodatuksella. <a href="#lisaa" style="color:var(--tk);font-weight:700">Lisää kilpailuja</a></div>`;
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const c=S.comps.find(x=>x.id===b.dataset.id);if(!c)return;const a=b.dataset.a;
+ if(a==='enter')openEnter(c);
+ if(a==='edit'){fillForm(c);location.hash='lisaa'}
+ if(a==='reset'){c.status='uusi';save();render()}
+ if(a==='del'){const i=S.comps.indexOf(c);S.comps.splice(i,1);save();render();toast('Kilpailu poistettu',()=>{S.comps.splice(i,0,c);save();render()})}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.s;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+['q','sort','hideOld','hideBuy'].forEach(id=>$(id).addEventListener('input',render));
+$('dropSmpl').addEventListener('click',()=>{const old=S.comps;S.comps=S.comps.filter(c=>!c.sample);save();render();toast('Esimerkit poistettu',()=>{S.comps=old;save();render()})});
+
+function toast(t,fn){$('tTxt').textContent=t;undo=fn;$('tUndo').hidden=!fn;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+$('tUndo').addEventListener('click',()=>{undo&&undo();undo=null;$('toast').classList.remove('on')});
+
+/* entering */
+const PF=[['first','Etunimi'],['last','Sukunimi'],['email','Sähköposti'],['phone','Puhelin'],['street','Osoite'],['zip','Postinumero'],['city','Toimipaikka']];
+async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Kopioitu'}catch(e){el.textContent='Valitse ja kopioi itse'}setTimeout(()=>el.textContent='Kopioi',1500)}
+function openEnter(c){cur=c;$('dT').textContent=c.title;$('dP').textContent=[c.prize,c.org].filter(Boolean).join(' · ');
+ const u=safeUrl(c.url);$('dOpen').style.display=u?'grid':'none';if(u)$('dOpen').href=u;
+ const P=S.prof||{};const has=PF.some(([k])=>P[k]);
+ $('dF').innerHTML=has?PF.filter(([k])=>P[k]).map(([k,l])=>`<div class="fld"><small>${esc(l)}</small><span>${esc(P[k])}</span><button class="btn s" data-k="${k}">Kopioi</button></div>`).join(''):'<p class="hint">Täytä ensin <a href="#profiili" style="color:var(--tk)">profiili</a>, niin saat kentät kopioitaviksi.</p>';
+ $('dQ').innerHTML=c.question?`<div class="panel"><b>Kysymys:</b> <span>${esc(c.question)}</span><div class="row"><button class="btn s" id="dAsk"${ai?'':' hidden'}>Ehdota vastausta</button></div><div class="msg" id="dAns"></div></div>`:'';
+ $('dWin').value=c.winner||'';$('dMsg').textContent='';$('ov').classList.add('on');$('dDone').focus()}
+$('dF').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)copy(S.prof[b.dataset.k],b)});
+$('dQ').addEventListener('click',async e=>{if(e.target.id!=='dAsk'||!ai)return;const o=$('dAns');o.textContent='Mietitään…';try{const r=await ai(`Kilpailukysymys: "${cur.question}". Kilpailu: ${cur.title} (${cur.org||''}). Anna lyhyt todennäköinen vastaus suomeksi ja kerro, jos et ole varma. Vastaa enintään kahdella lauseella.`,{modelTier:'quick',onText:x=>o.textContent=x.text});o.textContent=r.text+' – tarkista ennen lähettämistä.'}catch(err){o.textContent='Ehdotusta ei saatu.'}});
+const closeD=()=>{$('ov').classList.remove('on');cur=null};
+$('dClose').addEventListener('click',closeD);$('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeD()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeD()});
+$('dDone').addEventListener('click',()=>{cur.status='osallistuttu';cur.entered=today();cur.winner=$('dWin').value;save();render();closeD();toast('Merkitty osallistutuksi')});
+$('dSkip').addEventListener('click',()=>{cur.status='ohitettu';save();render();closeD()});
+
+/* add */
+let editId=null;
+const FF={title:'f-title',org:'f-org',prize:'f-prize',url:'f-url',deadline:'f-dl',winner:'f-win',method:'f-m',question:'f-qs'};
+function fillForm(c){editId=c.id||null;for(const[k,id]of Object.entries(FF))$(id).value=c[k]||(k==='method'?'lomake':'');$('f-buy').checked=!!c.buy;$('oneH').textContent=editId?'Muokkaa kilpailua':'Lisää yksi käsin';$('oneSave').textContent=editId?'Tallenna muutokset':'Tallenna'}
+$('oneReset').addEventListener('click',()=>{editId=null;setTimeout(()=>fillForm({}))});
+$('one').addEventListener('submit',e=>{e.preventDefault();const o={};for(const[k,id]of Object.entries(FF))o[k]=$(id).value.trim();o.buy=$('f-buy').checked;if(o.method==='kuitti')o.buy=true;
+ if(editId){Object.assign(S.comps.find(c=>c.id===editId)||{},o,{sample:false,edited:true})}else S.comps.unshift({id:uid(),status:'uusi',added:Date.now(),...o});
+ save();render();fillForm({});$('oneTxt').value='';$('oneMsg').textContent='';toast(editId?'Muutokset tallennettu':'Kilpailu lisätty');editId=null;location.hash='kilpailut'});
+const norm=x=>({title:String(x.title||x.otsikko||'Nimetön kilpailu').slice(0,140),org:String(x.org||''),prize:String(x.prize||''),url:safeUrl(String(x.url||'')),deadline:/^\d{4}-\d{2}-\d{2}$/.test(x.deadline||'')?x.deadline:'',winner:/^\d{4}-\d{2}-\d{2}$/.test(x.winner||'')?x.winner:'',method:ML[x.method]?x.method:'lomake',buy:!!x.buy,question:String(x.question||'')});
+const SCHEMA=`Palauta JSON. Kentät: title, org, prize, url (vain jos tekstissä on https-osoite), deadline (YYYY-MM-DD tai ""), winner (voittajien julkaisupäivä YYYY-MM-DD tai ""), method ("lomake"|"kysymys"|"some"|"kuitti"|"muu"), buy (true jos osallistuminen vaatii oston), question (kilpailukysymys tai ""). Tänään on ${today()}.`;
+async function askJSON(p){if(ai.json){try{return await ai.json(p,{modelTier:'default'})}catch(e){if(e&&e.code)throw e}}const r=await ai(p+'\nVastaa pelkällä JSONilla.',{modelTier:'default'});const m=r.text.match(/[\[{][\s\S]*[\]}]/);return JSON.parse(m?m[0]:r.text)}
+$('aiFill').addEventListener('click',async()=>{const t=$('oneTxt').value.trim();if(!t){$('oneMsg').textContent='Liitä ensin sivun teksti.';return}if(!ai){$('oneMsg').textContent='Tekoäly ei ole käytettävissä tässä näkymässä.';return}$('oneMsg').textContent='Luetaan…';
+ try{const o=norm(await askJSON(`Poimi tästä kilpailusivun tekstistä yhden kilpailun tiedot. ${SCHEMA} Palauta yksi objekti.\n\nTEKSTI:\n${t.slice(0,12000)}`));fillForm({...o,id:editId});$('oneMsg').textContent='Tarkista kentät ja tallenna.'}catch(e){$('oneMsg').textContent=e&&e.code==='rate_limited'?'Liian monta pyyntöä, odota hetki.':'Purku ei onnistunut.'}});
+function parseRSS(t){const d=new DOMParser().parseFromString(t,'text/xml');if(d.querySelector('parsererror'))return null;const items=[...d.querySelectorAll('item,entry')];if(!items.length)return null;
+ return items.map(it=>{const g=s=>it.querySelector(s)?.textContent?.trim()||'';const l=it.querySelector('link');const url=g('link')||l?.getAttribute('href')||'';const txt=(g('description')||g('summary')).replace(/<[^>]+>/g,' ');const m=txt.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);return norm({title:g('title'),url,prize:'',deadline:m?`${m[3]}-${pad(m[2])}-${pad(m[1])}`:'',method:/kuitti|ostos/i.test(txt)?'kuitti':/instagram|facebook|kommentoi|tykkää/i.test(txt)?'some':/kysymys|vastaa/i.test(txt)?'kysymys':'lomake',buy:/osto|kuitti/i.test(txt)})})}
+$('bulkGo').addEventListener('click',async()=>{const t=$('bulk').value.trim(),m=$('bulkMsg');if(!t){m.textContent='Liitä ensin syöte tai teksti.';return}
+ let arr=t.startsWith('<')?parseRSS(t):null;
+ if(!arr){if(!ai){m.textContent='Tämä ei ole RSS-syöte, ja tekoäly ei ole käytettävissä. Lisää kilpailu käsin.';return}m.textContent='Puretaan tekoälyllä…';
+  try{const r=await askJSON(`Poimi tästä tekstistä kaikki erilliset kilpailut ja arvonnat. ${SCHEMA} Palauta taulukko objekteja (enintään 40).\n\nTEKSTI:\n${t.slice(0,20000)}`);arr=(Array.isArray(r)?r:r.items||r.kilpailut||[]).map(norm)}catch(e){m.textContent=e&&e.code==='rate_limited'?'Liian monta pyyntöä, odota hetki.':'Purku ei onnistunut.';return}}
+ const key=c=>(c.url||c.title).toLowerCase();const have=new Set(S.comps.map(key));let n=0;
+ arr.forEach(c=>{if(!have.has(key(c))){have.add(key(c));S.comps.unshift({id:uid(),status:'uusi',added:Date.now()-n,...c});n++}});
+ save();render();m.textContent=`${n} uutta kilpailua lisätty${arr.length-n?`, ${arr.length-n} oli jo listalla`:''}.`;if(n)$('bulk').value=''});
+
+/* profile + bookmarklet */
+function renderProf(){const P=S.prof||{};PF.forEach(([k])=>$('p-'+k).value=P[k]||'');$('bm').value=bookmarklet(P)}
+function bookmarklet(P){const p=JSON.stringify({...P,full:[P.first,P.last].filter(Boolean).join(' ')});
+ const code=`(()=>{const p=${p};const m=[[/e-?mail|s(ä|a)hk(ö|o)posti/i,'email'],[/first|given|fname|etunimi/i,'first'],[/last|family|surname|lname|sukunimi/i,'last'],[/phone|puh|tel|mobile|gsm/i,'phone'],[/zip|postal|postcode|postinumero|postinro/i,'zip'],[/city|town|kaupunki|postitoimipaikka|toimipaikka|kunta/i,'city'],[/street|address|osoite|katu/i,'street'],[/name|nimi/i,'full']];let n=0;document.querySelectorAll('input,textarea').forEach(e=>{if(/hidden|checkbox|radio|submit|button|password|file/.test(e.type)||e.value)return;const k=[e.type,e.name,e.id,e.placeholder,e.autocomplete,e.getAttribute('aria-label'),e.labels&&e.labels[0]&&e.labels[0].textContent].join(' ');for(const[r,f]of m){if(r.test(k)&&p[f]){const s=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e),'value').set;s.call(e,p[f]);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));n++;break}}});alert('Arpakone: '+n+' kenttää täytetty. Tarkista tiedot ja lähetä itse.')})()`;
+ return 'javascript:'+encodeURIComponent(code)}
+$('prof').addEventListener('submit',e=>{e.preventDefault();S.prof={};PF.forEach(([k])=>{const v=$('p-'+k).value.trim();if(v)S.prof[k]=v});save();$('bm').value=bookmarklet(S.prof);$('profMsg').textContent='Tallennettu.';setTimeout(()=>$('profMsg').textContent='',2000)});
+$('bmCopy').addEventListener('click',e=>copy($('bm').value,e.target));
+
+/* stats */
+function renderStats(){const E=S.comps.filter(c=>c.status==='osallistuttu');const t=today();const wk=plus(-6);
+ const soon=S.comps.filter(c=>c.status==='uusi'&&(d=>d!==null&&d>=0&&d<=7)(daysLeft(c.deadline))).length;
+ const won=E.filter(c=>c.won).length;
+ $('stats').innerHTML=[[E.filter(c=>c.entered===t).length,'osallistumista tänään'],[E.filter(c=>c.entered>=wk).length,'viimeiset 7 päivää'],[soon,'uutta päättyy viikossa'],[won,'voittoa']].map(([n,l])=>`<div class="st"><b>${n}</b><span>${l}</span></div>`).join('');
+ E.sort((a,b)=>(b.entered||'').localeCompare(a.entered||''));
+ $('log').innerHTML=E.length?E.map(c=>{const w=daysLeft(c.winner);return `<tr><td>${esc(c.title)}<div class="hint">${esc(c.prize||'')}</div></td><td class="n">${esc(fi(c.entered))}</td><td class="n">${c.winner?esc(fi(c.winner))+(w!==null&&w>=0&&w<=3?' <span class="tag warn">pian</span>':''):'–'}</td><td><label class="tg"><input type="checkbox" data-won="${esc(c.id)}"${c.won?' checked':''}> voitin</label></td></tr>`}).join(''):'<tr><td colspan="4" class="hint">Et ole vielä merkinnyt osallistumisia.</td></tr>';
+ $('bk').value=JSON.stringify(S)}
+$('log').addEventListener('change',e=>{const id=e.target.dataset.won;const c=S.comps.find(x=>x.id===id);if(c){c.won=e.target.checked;save();renderStats()}});
+$('bkCopy').addEventListener('click',e=>copy($('bk').value,e.target));
+$('bkLoad').addEventListener('click',()=>{try{const o=JSON.parse($('bk').value);if(!Array.isArray(o.comps))throw 0;const old=S;S={prof:{},...o};save();render();renderStats();$('bkMsg').textContent='Ladattu.';toast('Tiedot ladattu',()=>{S=old;save();render();renderStats()})}catch(e){$('bkMsg').textContent='Teksti ei ole kelvollinen varmuuskopio.'}});
+
+/* automaattisesti kerätty lista (competitions.json samasta osoitteesta) */
+async function loadFeed(manual){
+ let j;try{const r=await fetch('competitions.json',{cache:'no-store'});if(!r.ok)throw 0;j=await r.json()}catch(e){if(manual){$('feed').hidden=false;$('feedTxt').textContent='Kerättyä listaa ei löytynyt.'}return}
+ const items=Array.isArray(j.items)?j.items:[];let n=0;
+ if(items.length&&S.comps.some(c=>c.sample))S.comps=S.comps.filter(c=>!c.sample);
+ const byId=new Map(S.comps.map(c=>[c.id,c]));
+ for(const it of items){const id='f'+String(it.id||'');const c={...norm(it),source:String(it.source||'')};const old=byId.get(id);
+  if(old){if(old.status==='uusi'&&!old.edited)Object.assign(old,c)}else{S.comps.push({id,status:'uusi',added:Date.parse(it.firstSeen||'')||Date.now(),...c});n++}}
+ save();render();
+ const u=j.updated?new Date(j.updated):null;
+ $('feed').hidden=false;$('feedTxt').textContent=(u?`Kerätty lista päivitetty ${u.getDate()}.${u.getMonth()+1}. klo ${u.getHours()}.${pad(u.getMinutes())}`:'Kerättyä listaa ei ole vielä päivitetty')+` · ${items.length} kilpailua, ${n} uutta sinulle.`}
+$('feedGo').addEventListener('click',()=>loadFeed(true));
+
+fillForm({});render();route();loadFeed(false);
+(async()=>{try{if(window.claude&&claude.use){ai=await claude.use('sample')}}catch(e){ai=null}$('aiFill').hidden=!ai})();
+}
+</script>
+</body>
+</html>
