@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:00:19.964Z",
+ "updated": "2026-12-05T01:36:38.490Z",
  "log": [
   "Arvontamaailma: VIRHE Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
   "Kilpailu.fi: 10"
@@ -37,7 +37,7 @@
    "id": "bd9eab806dca",
    "title": "Voita 10 rasiaa suklaakonvehteja",
    "org": "",
-   "prize": "10 pakkausta joulusuklaita",
+   "prize": "10 pakkausta joulusuklaita (Panda, Fazer tai Lindt)",
    "url": "https://uusi.kilpailu.fi/voita/1000e/konvehtirasiat-2026/yfjs?utm_source=kilpailufi&utm_campaign=konvehtirasiat-et",
    "deadline": "2026-12-09",
    "method": "lomake",
@@ -45,7 +45,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "2f55d5de9405",
@@ -93,7 +93,7 @@
    "id": "d904a5e533c3",
    "title": "Voita 300€ lasketteluun",
    "org": "",
-   "prize": "300 € tilisiirtona laskettelureissua varten",
+   "prize": "300 € tilisiirtona talven laskettelureissua varten",
    "url": "https://uusi.kilpailu.fi/voita/1000e/2027-1-laskettelukeskus-300/yfjs?utm_source=kilpailufi&utm_campaign=laskettelukeskus-et",
    "deadline": "2027-01-10",
    "method": "lomake",
@@ -101,7 +101,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "fa947daa7b42",
@@ -129,7 +129,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "23cc39814c09",
@@ -157,7 +157,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "1d8308b7bf65",
@@ -185,7 +185,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "636ff89a11ea",
@@ -269,7 +269,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "6ad98ac4a31b",
@@ -283,13 +283,13 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "95290792716d",
    "title": "Voita 95€ kinkkurahaa",
    "org": "",
-   "prize": "95 € kinkkuun / vapaasti käytettäväksi",
+   "prize": "95 € joulukinkkuun",
    "url": "https://uusi.kilpailu.fi/voita/1000e/Joulukinkku-2026/yfjs?utm_source=kilpailufi&utm_campaign=Kinkku-et",
    "deadline": "",
    "method": "lomake",
@@ -297,13 +297,13 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "002b13123e09",
    "title": "Voitan hotellimatka Tallinnaan",
    "org": "",
-   "prize": "Hotellimatka Tallinnaan kahdelle (sis. majoitus ja laivamatkat)",
+   "prize": "Hotellimatka Tallinnaan kahdelle (yön majoitus ja laivamatkat)",
    "url": "https://uusi.kilpailu.fi/voita/1000e/Tallinna-Matkapojat-2027-06/yfjs?utm_source=kilpailufi&utm_campaign=tln-et",
    "deadline": "",
    "method": "lomake",
@@ -311,7 +311,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "c5dd887e8416",
@@ -325,7 +325,7 @@
    "question": "",
    "source": "Kilpailu.fi",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   }
  ]
 }
