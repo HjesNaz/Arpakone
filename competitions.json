@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-05T01:36:38.490Z",
+ "updated": "2026-12-05T04:15:44.777Z",
  "log": [
-  "Arvontamaailma: VIRHE Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-  "Kilpailu.fi: 10"
+  "Arvontamaailma: 13",
+  "Kilpailu.fi: VIRHE Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
  ],
  "items": [
   {
@@ -17,7 +17,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "1c9972af0f72",
@@ -26,12 +26,12 @@
    "prize": "10 rasiaa suklaakonvehteja",
    "url": "https://www.arvontamaailma.com/arvonta/voita-10-rasiaa-suklaakonvehteja-joulun-herkkuhetkiin-2026/",
    "deadline": "2026-12-09",
-   "method": "lomake",
+   "method": "kysymys",
    "buy": false,
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "bd9eab806dca",
@@ -51,21 +51,21 @@
    "id": "2f55d5de9405",
    "title": "Voita 95 euroa joulupöydän herkkuihin - kinkkuraha-arvonta",
    "org": "Kilpailu.fi",
-   "prize": "95 euroa rahaa jouluruokaostoksiin",
+   "prize": "95 euroa ruokaostoksiin",
    "url": "https://www.arvontamaailma.com/arvonta/voita-95-euroa-joulupoydan-herkkuihin---kinkkuraha-arvonta-2026/",
    "deadline": "2026-12-16",
-   "method": "lomake",
+   "method": "kysymys",
    "buy": false,
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "8437cc294601",
    "title": "Voita ilmaiset kotisiivoukset vuodeksi",
    "org": "Koti Puhtaaksi",
-   "prize": "Vuoden kotisiivoukset (arvo noin 4300 €)",
+   "prize": "Vuoden kotisiivoukset (13 käyntikertaa, 5 tuntia kerrallaan)",
    "url": "https://www.arvontamaailma.com/arvonta/voita-ilmaiset-kotisiivoukset-vuodeksi-2026/",
    "deadline": "2026-12-16",
    "method": "lomake",
@@ -73,21 +73,21 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "c5bfd8b10a22",
    "title": "Voita 300 € lasketteluun ja nauti talven parhaista rinnepäivistä",
    "org": "Kilpailu.fi",
-   "prize": "300 euron lahjakortti",
+   "prize": "300 euron lahjakortti lasketteluun",
    "url": "https://www.arvontamaailma.com/arvonta/voita-300-eur-lasketteluun-ja-nauti-talven-parhaista-rinnepaivista-2026/",
    "deadline": "2027-01-10",
-   "method": "lomake",
+   "method": "kysymys",
    "buy": false,
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "d904a5e533c3",
@@ -107,7 +107,7 @@
    "id": "fa947daa7b42",
    "title": "Voita 1000€ kodin sähkölaskuun",
    "org": "Kilpailu.fi",
-   "prize": "1000€ rahapalkinto",
+   "prize": "1000€ rahapalkinto kodin kuluihin tai sähkölaskuun",
    "url": "https://www.arvontamaailma.com/arvonta/voita-1000eur-kodin-sahkolaskuun-2026/",
    "deadline": "2027-02-28",
    "method": "kysymys",
@@ -115,7 +115,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "8cbd04371e1a",
@@ -135,7 +135,7 @@
    "id": "23cc39814c09",
    "title": "Voita Samsung Galaxy S26 Ultra -älypuhelin",
    "org": "DNA",
-   "prize": "Samsung Galaxy S26 Ultra 5G -puhelin (arvo 1199 €)",
+   "prize": "Samsung Galaxy S26 Ultra 5G -puhelin (512 Gt)",
    "url": "https://www.arvontamaailma.com/arvonta/voita-samsung-galaxy-s26-ultra--alypuhelin-2026/",
    "deadline": "2027-03-01",
    "method": "lomake",
@@ -143,7 +143,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "4711a7bb1ad4",
@@ -163,7 +163,7 @@
    "id": "1d8308b7bf65",
    "title": "Voita matka jääkiekon MM-kisoihin Saksaan 2027",
    "org": "Kilpailu.fi",
-   "prize": "Kahden hengen kisamatka Saksan Mannheimiin (arvo 2970 €)",
+   "prize": "Kahden hengen kisamatka Saksan Mannheimiin 21.–24.5.2027",
    "url": "https://www.arvontamaailma.com/arvonta/voita-matka-jaakiekon-mm-kisoihin-saksaan-2027-2026/",
    "deadline": "2027-04-13",
    "method": "kysymys",
@@ -171,7 +171,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "08adc9e93df9",
@@ -191,35 +191,35 @@
    "id": "636ff89a11ea",
    "title": "Voita kesämatka kahdelle Pärnun Tervis-kylpylähotelliin",
    "org": "Kilpailu.fi",
-   "prize": "Kolmen yön loma kahdelle Pärnussa (arvo 654 €)",
+   "prize": "Kolmen yön loma kahdelle Pärnun Tervis-kylpylähotellissa aamiaisineen, spa- ja saunakeskuksen käytöllä sekä laivamatkoilla",
    "url": "https://www.arvontamaailma.com/arvonta/voita-kesamatka-kahdelle-parnun-tervis-kylpylahotelliin-2026/",
    "deadline": "2027-05-09",
-   "method": "lomake",
+   "method": "kysymys",
    "buy": false,
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "812558df96f5",
    "title": "Voita yö Tallink City Hotellissa ja laivamatkat kahdelle",
    "org": "Kilpailu.fi",
-   "prize": "Yhden yön majoitus kahdelle ja laivamatkat (arvo 284 €)",
+   "prize": "Kahdelle yön majoitus aamiaisineen Tallink City Hotellissa ja Viking Linen laivamatkat",
    "url": "https://www.arvontamaailma.com/arvonta/voita-yo-tallink-city-hotellissa-ja-laivamatkat-kahdelle-2026/",
    "deadline": "2027-06-13",
-   "method": "lomake",
+   "method": "kysymys",
    "buy": false,
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "9781784e799e",
    "title": "Voita 20 000€ arvoinen kylpyhuoneen remontti",
    "org": "Kylpyri Oy",
-   "prize": "Kylpyhuoneremontti (arvo 20 000 €)",
+   "prize": "20 000€ arvoinen kylpyhuone- ja/tai saunaremontti",
    "url": "https://www.arvontamaailma.com/arvonta/voita-20-000eur-arvoinen-kylpyhuoneen-remontti-2026/",
    "deadline": "2027-12-01",
    "method": "lomake",
@@ -227,7 +227,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "587006de23db",
@@ -241,7 +241,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "390d8e001171",
@@ -255,7 +255,7 @@
    "question": "",
    "source": "Arvontamaailma",
    "firstSeen": "2026-12-04",
-   "lastSeen": "2026-12-04"
+   "lastSeen": "2026-12-05"
   },
   {
    "id": "076fe099b8ed",
